@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- 注意：namespace必须和DAO接口的全路径一致 -->
+<mapper namespace="com.stock.dao.StockMapper">
+
+    <!-- 实现selectByCodeLike方法：模糊查询股票 -->
+    <select id="selectByCodeLike" resultType="com.stock.entity.Stock">
+        SELECT
+            id, stock_code AS stockCode, stock_name AS stockName,
+            current_price AS currentPrice, open_price AS openPrice,
+            close_price AS closePrice, volume, update_time AS updateTime
+        FROM stock  -- 对应数据库中的stock表
+        WHERE stock_code LIKE CONCAT('%', #{stockCode}, '%')  -- 模糊匹配股票代码
+    </select>
+
+    <!-- 实现selectAll方法：查询所有股票 -->
+    <select id="selectAll" resultType="com.stock.entity.Stock">
+        SELECT
+            id, stock_code AS stockCode, stock_name AS stockName,
+            current_price AS currentPrice, open_price AS openPrice,
+            close_price AS closePrice, volume, update_time AS updateTime
+        FROM stock
+    </select>
+
+</mapper>
